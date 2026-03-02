@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Bandera de Chile">
+  <rect width="36" height="24" fill="#d52b1e"/>
+  <rect width="36" height="12" fill="#fff"/>
+  <rect width="12" height="12" fill="#0039a6"/>
+  <path d="M6 3.1l.94 2.87h3.03L7.52 7.76l.93 2.87L6 8.86 3.55 10.63l.93-2.87L2.03 5.97h3.03L6 3.1z" fill="#fff"/>
+</svg>

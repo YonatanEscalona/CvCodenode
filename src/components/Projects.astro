@@ -1,0 +1,594 @@
+---
+// ============================================================
+// SECCIÓN PROYECTOS
+// Cards con screenshot real, glassmorphism, hover glow,
+// mesh gradient de fondo, y scroll-triggered animations
+// ============================================================
+import { Image } from "astro:assets";
+import centroAlbaImg from "../assets/projects/centro-terapeutico-alba.png";
+import nailsMollyImg from "../assets/projects/nails-by-molly.png";
+import solucionesIntImg from "../assets/projects/soluciones-integrales.png";
+import pinturasImg from "../assets/projects/pinturas-zonasur.png";
+import solucionesElecImg from "../assets/projects/soluciones-electricas.png";
+
+interface Project {
+    title: string;
+    description: string;
+    url: string;
+    image: ImageMetadata;
+    tags: string[];
+    color: string;
+}
+
+const projects: Project[] = [
+    {
+        title: "Centro Terapéutico Alba",
+        description:
+            "Plataforma web para centro de terapia integral especializado en autismo y neurodesarrollo. Diseño empático, accesible y orientado a generar confianza.",
+        url: "https://centroterapeuticoalba.com/",
+        image: centroAlbaImg,
+        tags: ["Astro", "Tailwind CSS", "SEO"],
+        color: "#4CAF50",
+    },
+    {
+        title: "Nails by Molly",
+        description:
+            "Sitio web para estudio de uñas profesional con catálogo de servicios, galería de trabajos y sistema de reservas. Estética elegante y femenina.",
+        url: "https://nails-by-molly.web.app/",
+        image: nailsMollyImg,
+        tags: ["React", "Tailwind CSS", "Firebase"],
+        color: "#E91E63",
+    },
+    {
+        title: "Soluciones Integrales Angol",
+        description:
+            "Web corporativa para empresa de construcción y mantenimiento integral en La Araucanía. Portafolio de obras, servicios y formulario de contacto.",
+        url: "https://www.solucionesintegralesangol.cl/",
+        image: solucionesIntImg,
+        tags: ["HTML", "CSS", "JavaScript"],
+        color: "#FF9800",
+    },
+    {
+        title: "Pinturas Zona Sur",
+        description:
+            "Sitio profesional para empresa de pintura industrial y residencial. Galería antes/después, servicios especializados y presupuestos online.",
+        url: "https://pinturaszonasur.cl/",
+        image: pinturasImg,
+        tags: ["Astro", "CSS", "SEO"],
+        color: "#2196F3",
+    },
+    {
+        title: "Soluciones Eléctricas Angol",
+        description:
+            "Plataforma para empresa certificada SEC de servicios eléctricos. Catálogo de servicios, galería de trabajos y sistema de cotización.",
+        url: "https://xn--solucioneselctricasangol-mfc.cl/",
+        image: solucionesElecImg,
+        tags: ["Astro", "Tailwind CSS", "SEO"],
+        color: "#FFC107",
+    },
+];
+---
+
+<section class="projects grain-overlay" aria-label="Proyectos" id="projects">
+    <!-- ===== MESH GRADIENT BACKGROUND ===== -->
+    <div class="projects__mesh" aria-hidden="true">
+        <div class="projects__mesh-orb projects__mesh-orb--1"></div>
+        <div class="projects__mesh-orb projects__mesh-orb--2"></div>
+        <div class="projects__mesh-orb projects__mesh-orb--3"></div>
+    </div>
+
+    <div class="projects__container">
+        <!-- Header de sección -->
+        <div class="projects__header" id="projects-header">
+            <span class="projects__label">Portafolio</span>
+            <h2 class="projects__title" aria-label="Proyectos Reales">
+                Proyectos <span class="projects__title-accent">Reales</span>
+            </h2>
+            <p class="projects__subtitle">
+                Sitios web en producción, diseñados y desarrollados para
+                clientes reales
+            </p>
+        </div>
+
+        <!-- Grid de proyectos -->
+        <div class="projects__grid" id="projects-grid">
+            {
+                projects.map((project, index) => (
+                    <article
+                        class="projects__card"
+                        data-index={index}
+                        style={`--card-accent: ${project.color};`}
+                    >
+                        {/* Glow top bar */}
+                        <div class="projects__card-glow" aria-hidden="true" />
+
+                        {/* Image preview */}
+                        <div class="projects__card-image">
+                            <Image
+                                src={project.image}
+                                alt={`Preview de ${project.title}`}
+                                width={640}
+                                height={360}
+                                format="webp"
+                                quality={80}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <div
+                                class="projects__card-image-overlay"
+                                aria-hidden="true"
+                            />
+                        </div>
+
+                        {/* Content */}
+                        <div class="projects__card-content">
+                            <h3
+                                class="projects__card-title"
+                                aria-label={project.title}
+                            >
+                                {project.title}
+                            </h3>
+                            <p class="projects__card-desc">
+                                {project.description}
+                            </p>
+
+                            {/* Tags */}
+                            <div class="projects__card-tags">
+                                {project.tags.map((tag) => (
+                                    <span class="projects__tag">{tag}</span>
+                                ))}
+                            </div>
+
+                            {/* CTA */}
+                            <a
+                                href={project.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="projects__card-link"
+                                aria-label={`Ver sitio de ${project.title}`}
+                            >
+                                Ver sitio
+                                <span
+                                    class="projects__card-link-arrow"
+                                    aria-hidden="true"
+                                >
+                                    →
+                                </span>
+                            </a>
+                        </div>
+                    </article>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== PROJECTS SECTION ===== */
+    .projects {
+        position: relative;
+        width: 100%;
+        padding: 7rem 0;
+        background-color: var(--color-bg);
+        overflow: hidden;
+    }
+
+    .projects::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--color-primary),
+            var(--color-neon),
+            var(--color-primary),
+            transparent
+        );
+        opacity: 0.5;
+    }
+
+    /* ===== MESH GRADIENT ===== */
+    .projects__mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .projects__mesh-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+    }
+
+    .projects__mesh-orb--1 {
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+            circle,
+            rgba(139, 0, 255, 0.1) 0%,
+            transparent 70%
+        );
+        top: -15%;
+        left: 15%;
+        animation: float 20s ease-in-out infinite;
+    }
+
+    .projects__mesh-orb--2 {
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(
+            circle,
+            rgba(224, 64, 251, 0.07) 0%,
+            transparent 70%
+        );
+        bottom: -10%;
+        right: 10%;
+        animation: floatReverse 22s ease-in-out infinite;
+    }
+
+    .projects__mesh-orb--3 {
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(
+            circle,
+            rgba(139, 0, 255, 0.06) 0%,
+            transparent 70%
+        );
+        top: 50%;
+        right: 35%;
+        animation: float 25s ease-in-out infinite reverse;
+    }
+
+    /* ===== CONTAINER ===== */
+    .projects__container {
+        position: relative;
+        z-index: 2;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .projects__header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .projects__label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+    }
+
+    .projects__title {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .projects__title-accent {
+        background: linear-gradient(
+            135deg,
+            var(--color-primary-glow),
+            var(--color-neon)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .projects__subtitle {
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        font-weight: 400;
+        color: var(--color-text-muted);
+        margin: 0.25rem 0 0;
+        max-width: 520px;
+    }
+
+    /* ===== GRID ===== */
+    .projects__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    /* ===== CARD ===== */
+    .projects__card {
+        position: relative;
+        background: linear-gradient(
+            145deg,
+            rgba(18, 10, 30, 0.8),
+            rgba(10, 6, 18, 0.9)
+        );
+        border: 1px solid rgba(139, 0, 255, 0.12);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .projects__card:hover {
+        border-color: rgba(139, 0, 255, 0.3);
+        box-shadow:
+            0 12px 48px rgba(139, 0, 255, 0.12),
+            0 0 0 1px rgba(139, 0, 255, 0.05);
+        transform: translateY(-6px);
+    }
+
+    /* Top glow bar */
+    .projects__card-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 1.25rem 1.25rem 0 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--card-accent, var(--color-primary)),
+            var(--color-neon),
+            var(--card-accent, var(--color-primary)),
+            transparent
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .projects__card:hover .projects__card-glow {
+        opacity: 1;
+    }
+
+    /* ===== IMAGE ===== */
+    .projects__card-image {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .projects__card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .projects__card:hover .projects__card-image img {
+        transform: scale(1.04);
+    }
+
+    .projects__card-image-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            transparent 50%,
+            rgba(5, 5, 5, 0.6) 100%
+        );
+        pointer-events: none;
+    }
+
+    /* ===== CONTENT ===== */
+    .projects__card-content {
+        padding: 1.75rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        flex: 1;
+    }
+
+    .projects__card-title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .projects__card-desc {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 300;
+        line-height: 1.65;
+        color: var(--color-text-muted);
+        margin: 0;
+        flex: 1;
+    }
+
+    /* ===== TAGS ===== */
+    .projects__card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+    }
+
+    .projects__tag {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--color-accent);
+        background: rgba(139, 0, 255, 0.1);
+        border: 1px solid rgba(139, 0, 255, 0.15);
+        padding: 0.3em 0.7em;
+        border-radius: 6px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+    }
+
+    .projects__card:hover .projects__tag {
+        border-color: rgba(139, 0, 255, 0.3);
+        background: rgba(139, 0, 255, 0.15);
+    }
+
+    /* ===== CTA LINK ===== */
+    .projects__card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--card-accent, var(--color-accent));
+        text-decoration: none;
+        letter-spacing: 0.06em;
+        transition: all 0.3s ease;
+        width: fit-content;
+    }
+
+    .projects__card-link:hover {
+        color: #fff;
+    }
+
+    .projects__card-link-arrow {
+        transition: transform 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .projects__card-link:hover .projects__card-link-arrow {
+        transform: translateX(5px);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+        .projects__container {
+            padding: 0 2rem;
+        }
+
+        .projects__grid {
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .projects {
+            padding: 5rem 0;
+        }
+
+        .projects__container {
+            padding: 0 1.25rem;
+            gap: 2.5rem;
+        }
+
+        .projects__grid {
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        .projects__card-content {
+            padding: 1.25rem 1.5rem 1.5rem;
+        }
+
+        .projects__card:hover {
+            transform: translateY(-3px);
+        }
+
+        .projects__header {
+            text-align: center;
+            align-items: center;
+        }
+
+        .projects__subtitle {
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .projects__card-title {
+            font-size: 1.15rem;
+        }
+
+        .projects__card-desc {
+            font-size: 0.85rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // ===== INTERSECTION OBSERVER WITH DEFERRED ANIMEJS =====
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target as HTMLElement;
+                        const delay = parseInt(el.dataset.animDelay || "0");
+
+                        import("animejs").then(({ animate }) => {
+                            animate(el, {
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 1200,
+                                ease: "outExpo",
+                                delay: delay,
+                            });
+
+                            // Stagger individual cards
+                            if (el.id === "projects-grid") {
+                                const cards = el.querySelectorAll(
+                                    ".projects__card",
+                                ) as NodeListOf<HTMLElement>;
+                                cards.forEach((card, index) => {
+                                    animate(card, {
+                                        opacity: [0, 1],
+                                        translateY: [40, 0],
+                                        duration: 900,
+                                        ease: "outExpo",
+                                        delay: delay + 150 + index * 120,
+                                    });
+                                });
+                            }
+                        });
+
+                        observer.unobserve(el);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: "200px 0px" },
+        );
+
+        const header = document.getElementById("projects-header");
+        const grid = document.getElementById("projects-grid");
+
+        if (header) {
+            header.dataset.animDelay = "0";
+            observer.observe(header);
+        }
+        if (grid) {
+            grid.dataset.animDelay = "200";
+            observer.observe(grid);
+        }
+    });
+</script>

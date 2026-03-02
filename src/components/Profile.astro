@@ -1,0 +1,652 @@
+---
+// ============================================================
+// SECCIÓN PERFIL PROFESIONAL
+// Layout con glassmorphism, stats animados, bordes con gradiente
+// rotatorio, mesh gradient de fondo, y diseño premium
+// ============================================================
+---
+
+<section
+    class="profile grain-overlay"
+    aria-label="Perfil Profesional"
+    id="profile"
+>
+    <!-- ===== MESH GRADIENT BACKGROUND ===== -->
+    <div class="profile__mesh" aria-hidden="true">
+        <div class="profile__mesh-orb profile__mesh-orb--1"></div>
+        <div class="profile__mesh-orb profile__mesh-orb--2"></div>
+    </div>
+
+    <div class="profile__container">
+        <!-- Header de sección -->
+        <div class="profile__header" id="profile-header">
+            <span class="profile__label">Perfil Profesional</span>
+            <h2 class="profile__name" aria-label="Yonatan Escalona">
+                Yonatan <span class="profile__name-accent">Escalona</span>
+            </h2>
+            <p class="profile__role">
+                <span class="profile__role-dot"></span>
+                Desarrollador de Software
+            </p>
+        </div>
+
+        <!-- Contenido principal: 2 columnas -->
+        <div class="profile__grid">
+            <!-- Columna izquierda: Descripción + CTA -->
+            <div class="profile__about" id="profile-about">
+                <div class="profile__about-card">
+                    <div class="profile__about-accent" aria-hidden="true"></div>
+                    <p class="profile__bio">
+                        Desarrollador Full-Stack con experiencia en la creación
+                        de soluciones digitales eficientes, escalables y
+                        orientadas a resultados.
+                    </p>
+                    <p class="profile__bio profile__bio--detail">
+                        En el frontend domino
+                        <strong>React</strong>, <strong>HTML</strong>, <strong
+                            >CSS</strong
+                        >, <strong>Tailwind CSS</strong> y <strong>Astro</strong
+                        >, creando interfaces modernas e interactivas. En el
+                        backend trabajo con
+                        <strong>JavaScript</strong>, <strong>Node.js</strong> y
+                        <strong>Express.js</strong>, construyendo
+                        <strong>APIs REST</strong> robustas y servicios escalables.
+                        Gestiono bases de datos como
+                        <strong>MySQL</strong>, <strong>SQL Server</strong> y
+                        <strong>PostgreSQL</strong>. Utilizo
+                        <strong>Git/GitHub</strong> para control de versiones,
+                        <strong>Docker</strong> para contenedores, y administro entornos
+                        en <strong>Linux</strong>,
+                        <strong>Ubuntu Server</strong> y <strong>Azure</strong>.
+                        Siempre enfocado en rendimiento, buenas prácticas y
+                        entregar productos de alto valor.
+                    </p>
+                    <a
+                        href="/cv.pdf"
+                        class="profile__cta"
+                        aria-label="Descargar currículum"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span class="profile__cta-icon" aria-hidden="true"
+                        ></span>
+                        Ver CV
+                        <span class="profile__cta-arrow" aria-hidden="true"
+                            >→</span
+                        >
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Stats -->
+            <div class="profile__stats" id="profile-stats">
+                <div class="profile__stat-card" data-stat-target="+2">
+                    <div class="profile__stat-glow" aria-hidden="true"></div>
+                    <span class="profile__stat-value">+2</span>
+                    <span class="profile__stat-unit">Años</span>
+                    <span class="profile__stat-label">de Experiencia</span>
+                </div>
+                <div class="profile__stat-card" data-stat-target="100%">
+                    <div class="profile__stat-glow" aria-hidden="true"></div>
+                    <span class="profile__stat-value">100%</span>
+                    <span class="profile__stat-unit">&nbsp;</span>
+                    <span class="profile__stat-label">Calidad Garantizada</span>
+                </div>
+                <div class="profile__stat-card" data-stat-target="24/7">
+                    <div class="profile__stat-glow" aria-hidden="true"></div>
+                    <span class="profile__stat-value">24/7</span>
+                    <span class="profile__stat-unit">&nbsp;</span>
+                    <span class="profile__stat-label">Monitoreo Activo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== PROFILE SECTION ===== */
+    .profile {
+        position: relative;
+        width: 100%;
+        padding: 7rem 0;
+        background-color: var(--color-bg);
+        overflow: hidden;
+    }
+
+    .profile::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--color-primary),
+            var(--color-neon),
+            var(--color-primary),
+            transparent
+        );
+        opacity: 0.5;
+    }
+
+    /* ===== MESH GRADIENT ===== */
+    .profile__mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .profile__mesh-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+    }
+
+    .profile__mesh-orb--1 {
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+            circle,
+            rgba(139, 0, 255, 0.12) 0%,
+            transparent 70%
+        );
+        top: -10%;
+        right: 10%;
+        animation: float 18s ease-in-out infinite;
+    }
+
+    .profile__mesh-orb--2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+            circle,
+            rgba(224, 64, 251, 0.08) 0%,
+            transparent 70%
+        );
+        bottom: -15%;
+        left: 5%;
+        animation: floatReverse 20s ease-in-out infinite;
+    }
+
+    .profile__container {
+        position: relative;
+        z-index: 2;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .profile__header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .profile__label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+    }
+
+    .profile__name {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .profile__name-accent {
+        background: linear-gradient(
+            135deg,
+            var(--color-primary-glow),
+            var(--color-neon)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .profile__role {
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--color-accent);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .profile__role-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--color-neon);
+        box-shadow: 0 0 12px var(--color-neon);
+        animation: pulseGlow 2s ease-in-out infinite;
+        flex-shrink: 0;
+    }
+
+    /* ===== GRID ===== */
+    .profile__grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    /* ===== ABOUT CARD ===== */
+    .profile__about {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .profile__about-card {
+        position: relative;
+        background: linear-gradient(
+            145deg,
+            rgba(18, 10, 30, 0.8),
+            rgba(10, 6, 18, 0.9)
+        );
+        border: 1px solid rgba(139, 0, 255, 0.15);
+        border-radius: 1.25rem;
+        padding: 2.5rem;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .profile__about-card:hover {
+        border-color: rgba(139, 0, 255, 0.3);
+        box-shadow:
+            0 8px 40px rgba(139, 0, 255, 0.08),
+            0 0 0 1px rgba(139, 0, 255, 0.05);
+        transform: translateY(-4px);
+    }
+
+    .profile__about-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--color-primary),
+            var(--color-neon),
+            var(--color-accent),
+            transparent
+        );
+        border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    .profile__bio {
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        font-weight: 400;
+        line-height: 1.7;
+        color: var(--color-text);
+        margin: 0 0 1.25rem 0;
+    }
+
+    .profile__bio--detail {
+        font-size: 0.95rem;
+        font-weight: 300;
+        color: var(--color-text-muted);
+    }
+
+    .profile__bio strong {
+        color: #e0d4ff;
+        font-weight: 600;
+        position: relative;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        background: rgba(139, 0, 255, 0.1);
+        border: 1px solid rgba(139, 0, 255, 0.08);
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .profile__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+        padding: 0.8rem 1.6rem;
+        background: rgba(139, 0, 255, 0.12);
+        border: 1px solid rgba(139, 0, 255, 0.35);
+        color: #e0d4ff;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        border-radius: 0.5rem;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow:
+            0 0 16px rgba(139, 0, 255, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .profile__cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.06),
+            transparent
+        );
+        background-size: 200% 100%;
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .profile__cta:hover {
+        background: rgba(139, 0, 255, 0.22);
+        border-color: rgba(160, 51, 255, 0.5);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow:
+            0 8px 30px rgba(139, 0, 255, 0.25),
+            0 0 20px rgba(139, 0, 255, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .profile__cta-icon {
+        font-size: 1.1rem;
+    }
+
+    .profile__cta-arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .profile__cta:hover .profile__cta-arrow {
+        transform: translateX(4px);
+    }
+
+    /* ===== STATS ===== */
+    .profile__stats {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .profile__stat-card {
+        position: relative;
+        background: linear-gradient(
+            145deg,
+            rgba(18, 10, 30, 0.7),
+            rgba(10, 6, 18, 0.85)
+        );
+        border: 1px solid rgba(139, 0, 255, 0.12);
+        border-radius: 1rem;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        text-align: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+    }
+
+    .profile__stat-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 1rem 1rem 0 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(139, 0, 255, 0.5),
+            rgba(160, 51, 255, 0.8),
+            rgba(139, 0, 255, 0.5),
+            transparent
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+        transform: none;
+    }
+
+    .profile__stat-card:hover .profile__stat-glow {
+        opacity: 1;
+    }
+
+    .profile__stat-card:hover {
+        border-color: rgba(139, 0, 255, 0.25);
+        transform: translateY(-4px);
+        box-shadow:
+            0 8px 30px rgba(139, 0, 255, 0.1),
+            0 0 0 1px rgba(139, 0, 255, 0.05);
+    }
+
+    .profile__stat-value {
+        font-family: var(--font-display);
+        font-size: 2.4rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #d4bfff, #fff 50%, #c7a5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+    }
+
+    .profile__stat-unit {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .profile__stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+        .profile__container {
+            padding: 0 2rem;
+        }
+
+        .profile__grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .profile__stats {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .profile__stat-card {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .profile__mesh-orb--1 {
+            width: 300px;
+            height: 300px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .profile {
+            padding: 5rem 0;
+        }
+
+        .profile__container {
+            padding: 0 1.25rem;
+            gap: 2.5rem;
+        }
+
+        .profile__about-card {
+            padding: 1.75rem;
+        }
+
+        .profile__stats {
+            flex-direction: column;
+        }
+
+        .profile__stat-card {
+            min-width: auto;
+        }
+
+        .profile__stat-card:hover {
+            transform: translateX(0) translateY(-2px);
+        }
+
+        .profile__role {
+            justify-content: center;
+        }
+
+        .profile__header {
+            text-align: center;
+            align-items: center;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // ===== COUNT-UP ANIMATION FOR STATS =====
+        function animateCountUp(
+            animateFn: Function,
+            card: HTMLElement,
+            delay: number,
+        ) {
+            const valueEl = card.querySelector(
+                ".profile__stat-value",
+            ) as HTMLElement;
+            if (!valueEl) return;
+
+            const target = card.dataset.statTarget || "";
+
+            if (target === "+2") {
+                const counter = { val: 0 };
+                animateFn(counter, {
+                    val: [0, 2],
+                    duration: 1500,
+                    ease: "outExpo",
+                    delay: delay,
+                    onUpdate: () => {
+                        valueEl.textContent =
+                            "+" + Math.round(counter.val).toString();
+                    },
+                });
+            } else if (target === "100%") {
+                const counter = { val: 0 };
+                animateFn(counter, {
+                    val: [0, 100],
+                    duration: 2000,
+                    ease: "outExpo",
+                    delay: delay + 150,
+                    onUpdate: () => {
+                        valueEl.textContent =
+                            Math.round(counter.val).toString() + "%";
+                    },
+                });
+            } else if (target === "24/7") {
+                valueEl.textContent = "";
+                const chars = ["2", "4", "/", "7"];
+                chars.forEach((char, i) => {
+                    setTimeout(
+                        () => {
+                            valueEl.textContent += char;
+                        },
+                        delay + 300 + i * 200,
+                    );
+                });
+            }
+        }
+
+        // ===== INTERSECTION OBSERVER WITH DEFERRED ANIMEJS =====
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target as HTMLElement;
+                        const delay = parseInt(el.dataset.animDelay || "0");
+
+                        import("animejs").then(({ animate }) => {
+                            animate(el, {
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 1200,
+                                ease: "outExpo",
+                                delay: delay,
+                            });
+
+                            if (el.id === "profile-stats") {
+                                const cards = el.querySelectorAll(
+                                    ".profile__stat-card",
+                                ) as NodeListOf<HTMLElement>;
+                                cards.forEach((card, index) => {
+                                    animateCountUp(
+                                        animate,
+                                        card,
+                                        delay + index * 200,
+                                    );
+                                });
+                            }
+                        });
+
+                        observer.unobserve(el);
+                    }
+                });
+            },
+            { threshold: 0.15, rootMargin: "300px 0px" },
+        );
+
+        const header = document.getElementById("profile-header");
+        const about = document.getElementById("profile-about");
+        const stats = document.getElementById("profile-stats");
+
+        if (header) {
+            header.dataset.animDelay = "0";
+            observer.observe(header);
+        }
+        if (about) {
+            about.dataset.animDelay = "200";
+            observer.observe(about);
+        }
+        if (stats) {
+            stats.dataset.animDelay = "400";
+            observer.observe(stats);
+        }
+    });
+</script>

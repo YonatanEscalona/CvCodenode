@@ -1,0 +1,846 @@
+---
+// ============================================================
+// SECCIÓN TECH STACK
+// Grilla de tecnologías con iconos, nombres y niveles
+// Animaciones escalonadas al hacer scroll
+// ============================================================
+
+// ── Inline SVGs (≤ 2 KB) ─ se inyectan directamente en el HTML ──
+import javascriptRaw from "../assets/icons/skills/javascript.svg?raw";
+import typescriptRaw from "../assets/icons/skills/typescript.svg?raw";
+import javaRaw from "../assets/icons/skills/java.svg?raw";
+import csharpRaw from "../assets/icons/skills/csharp.svg?raw";
+import html5Raw from "../assets/icons/skills/html5.svg?raw";
+import css3Raw from "../assets/icons/skills/css3.svg?raw";
+import tailwindcssRaw from "../assets/icons/skills/tailwindcss.svg?raw";
+import astroRaw from "../assets/icons/skills/astro.svg?raw";
+import nodejsRaw from "../assets/icons/skills/nodejs.svg?raw";
+import expressRaw from "../assets/icons/skills/express.svg?raw";
+import firebaseRaw from "../assets/icons/skills/firebase.svg?raw";
+import androidstudioRaw from "../assets/icons/skills/androidstudio.svg?raw";
+import githubRaw from "../assets/icons/skills/github.svg?raw";
+import gitRaw from "../assets/icons/skills/git.svg?raw";
+import ubuntuRaw from "../assets/icons/skills/ubuntu.svg?raw";
+import azureRaw from "../assets/icons/skills/azure.svg?raw";
+
+// ── Asset SVGs (> 2 KB) ─ se sirven como archivos locales ──
+import reactIcon from "../assets/icons/skills/react.svg";
+import dotnetcoreIcon from "../assets/icons/skills/dotnetcore.svg";
+import fastapiIcon from "../assets/icons/skills/fastapi.svg";
+import mysqlIcon from "../assets/icons/skills/mysql.svg";
+import sqlserverIcon from "../assets/icons/skills/sqlserver.svg";
+import postgresqlIcon from "../assets/icons/skills/postgresql.svg";
+import dockerIcon from "../assets/icons/skills/docker.svg";
+import linuxIcon from "../assets/icons/skills/linux.svg";
+import visualstudioIcon from "../assets/icons/skills/visualstudio.svg";
+import arduinoIcon from "../assets/icons/skills/arduino.svg";
+
+interface Tech {
+    name: string;
+    /** Raw SVG markup (inline) o ruta de imagen local (asset) */
+    icon: string;
+    /** true = icono ya es SVG raw, se renderiza con set:html */
+    inline: boolean;
+    level: "Avanzado" | "Intermedio" | "Básico" | "Aprendiendo";
+}
+
+const techStack: Tech[] = [
+    // ── TOP 9: Más demandadas para juniors en Chile ──
+    {
+        name: "JavaScript",
+        icon: javascriptRaw,
+        inline: true,
+        level: "Avanzado",
+    },
+    { name: "React", icon: reactIcon.src, inline: false, level: "Intermedio" },
+    {
+        name: "TypeScript",
+        icon: typescriptRaw,
+        inline: true,
+        level: "Intermedio",
+    },
+    { name: "Node.js", icon: nodejsRaw, inline: true, level: "Avanzado" },
+    { name: "HTML", icon: html5Raw, inline: true, level: "Avanzado" },
+    { name: "CSS", icon: css3Raw, inline: true, level: "Avanzado" },
+    { name: "Git", icon: gitRaw, inline: true, level: "Avanzado" },
+    { name: "MySQL", icon: mysqlIcon.src, inline: false, level: "Avanzado" },
+    { name: "Tailwind", icon: tailwindcssRaw, inline: true, level: "Avanzado" },
+
+    // ── Resto de tecnologías ──
+    {
+        name: "PostgreSQL",
+        icon: postgresqlIcon.src,
+        inline: false,
+        level: "Avanzado",
+    },
+    { name: "Express.js", icon: expressRaw, inline: true, level: "Avanzado" },
+    {
+        name: "Docker",
+        icon: dockerIcon.src,
+        inline: false,
+        level: "Intermedio",
+    },
+    { name: "GitHub", icon: githubRaw, inline: true, level: "Avanzado" },
+    {
+        name: "API REST",
+        icon: fastapiIcon.src,
+        inline: false,
+        level: "Avanzado",
+    },
+    { name: "Java", icon: javaRaw, inline: true, level: "Avanzado" },
+    { name: "C#", icon: csharpRaw, inline: true, level: "Intermedio" },
+    {
+        name: ".NET",
+        icon: dotnetcoreIcon.src,
+        inline: false,
+        level: "Intermedio",
+    },
+    { name: "Firebase", icon: firebaseRaw, inline: true, level: "Avanzado" },
+    {
+        name: "SQL Server",
+        icon: sqlserverIcon.src,
+        inline: false,
+        level: "Intermedio",
+    },
+    { name: "Astro", icon: astroRaw, inline: true, level: "Aprendiendo" },
+    { name: "Linux", icon: linuxIcon.src, inline: false, level: "Avanzado" },
+    { name: "Ubuntu", icon: ubuntuRaw, inline: true, level: "Avanzado" },
+    {
+        name: "Android Studio",
+        icon: androidstudioRaw,
+        inline: true,
+        level: "Intermedio",
+    },
+    {
+        name: "Visual Studio",
+        icon: visualstudioIcon.src,
+        inline: false,
+        level: "Avanzado",
+    },
+    {
+        name: "Arduino",
+        icon: arduinoIcon.src,
+        inline: false,
+        level: "Avanzado",
+    },
+    { name: "Azure", icon: azureRaw, inline: true, level: "Intermedio" },
+];
+
+function getLevelColor(level: string): string {
+    switch (level) {
+        case "Avanzado":
+            return "#a78bfa";
+        case "Intermedio":
+            return "#60a5fa";
+        case "Básico":
+            return "#fbbf24";
+        case "Aprendiendo":
+            return "#34d399";
+        default:
+            return "#a78bfa";
+    }
+}
+---
+
+<section
+    class="techstack grain-overlay"
+    aria-label="Tecnologías"
+    id="tech-stack"
+>
+    <!-- Mesh gradient background -->
+    <div class="techstack__mesh" aria-hidden="true">
+        <div class="techstack__mesh-orb techstack__mesh-orb--1"></div>
+        <div class="techstack__mesh-orb techstack__mesh-orb--2"></div>
+    </div>
+
+    <div class="techstack__container">
+        <!-- Header -->
+        <div class="techstack__header" id="techstack-header">
+            <span class="techstack__label">Habilidades</span>
+            <h2 class="techstack__title" aria-label="Tecnologías que domino">
+                Tecnologías que <span class="techstack__title-accent"
+                    >domino</span
+                >
+            </h2>
+            <p class="techstack__subtitle">
+                Herramientas y lenguajes con los que construyo soluciones
+                digitales de alta calidad.
+            </p>
+        </div>
+
+        <!-- Grid de tecnologías -->
+        <div class="techstack__grid" id="techstack-grid">
+            {
+                techStack.map((tech, i) => (
+                    <div
+                        class="techstack__card"
+                        data-index={i}
+                        style={`--level-color: ${getLevelColor(tech.level)};`}
+                    >
+                        <div class="techstack__card-glow" aria-hidden="true" />
+                        <div class="techstack__card-icon">
+                            {tech.inline ? (
+                                <div
+                                    class={`techstack__icon-inline ${["GitHub", "Express.js", "Astro"].includes(tech.name) ? "invert-icon" : ""}`}
+                                    set:html={tech.icon}
+                                    role="img"
+                                    aria-label={tech.name}
+                                />
+                            ) : (
+                                <img
+                                    src={tech.icon}
+                                    alt={tech.name}
+                                    width="40"
+                                    height="40"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class={`techstack__icon-img ${["GitHub", "Express.js", "Astro"].includes(tech.name) ? "invert-icon" : ""}`}
+                                />
+                            )}
+                        </div>
+                        <span class="techstack__card-name">{tech.name}</span>
+                        <span
+                            class="techstack__card-level"
+                            style={`color: ${getLevelColor(tech.level)};`}
+                        >
+                            {tech.level}
+                        </span>
+                    </div>
+                ))
+            }
+        </div>
+
+        <!-- Botón "Ver más" (solo móvil) -->
+        <button
+            class="techstack__toggle"
+            id="techstack-toggle"
+            aria-expanded="false"
+            aria-controls="techstack-grid"
+        >
+            <span class="techstack__toggle-text">Ver todas las habilidades</span
+            >
+            <svg
+                class="techstack__toggle-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <!-- Leyenda de niveles -->
+        <div class="techstack__legend" id="techstack-legend">
+            <div class="techstack__legend-item">
+                <span class="techstack__legend-dot" style="background: #a78bfa;"
+                ></span>
+                <span class="techstack__legend-text">Avanzado</span>
+            </div>
+            <div class="techstack__legend-item">
+                <span class="techstack__legend-dot" style="background: #60a5fa;"
+                ></span>
+                <span class="techstack__legend-text">Intermedio</span>
+            </div>
+            <div class="techstack__legend-item">
+                <span class="techstack__legend-dot" style="background: #fbbf24;"
+                ></span>
+                <span class="techstack__legend-text">Básico</span>
+            </div>
+            <div class="techstack__legend-item">
+                <span class="techstack__legend-dot" style="background: #34d399;"
+                ></span>
+                <span class="techstack__legend-text">Aprendiendo</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== TECH STACK SECTION ===== */
+    .techstack {
+        position: relative;
+        width: 100%;
+        padding: 7rem 0;
+        background-color: var(--color-bg);
+        overflow: hidden;
+    }
+
+    .techstack::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--color-primary),
+            var(--color-neon),
+            var(--color-primary),
+            transparent
+        );
+        opacity: 0.4;
+    }
+
+    /* ===== MESH BACKGROUND ===== */
+    .techstack__mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .techstack__mesh-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(140px);
+    }
+
+    .techstack__mesh-orb--1 {
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(
+            circle,
+            rgba(139, 0, 255, 0.1) 0%,
+            transparent 70%
+        );
+        top: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: float 20s ease-in-out infinite;
+    }
+
+    .techstack__mesh-orb--2 {
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(
+            circle,
+            rgba(96, 165, 250, 0.06) 0%,
+            transparent 70%
+        );
+        bottom: -10%;
+        right: 15%;
+        animation: floatReverse 18s ease-in-out infinite;
+    }
+
+    /* ===== CONTAINER ===== */
+    .techstack__container {
+        position: relative;
+        z-index: 2;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .techstack__header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .techstack__label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+    }
+
+    .techstack__title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .techstack__title-accent {
+        background: linear-gradient(135deg, #d4bfff, #fff 50%, #c7a5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .techstack__subtitle {
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        font-weight: 300;
+        color: var(--color-text-muted);
+        max-width: 500px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* ===== GRID ===== */
+    .techstack__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1rem;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    /* ===== CARD ===== */
+    .techstack__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 1.4rem 1rem;
+        background: linear-gradient(
+            145deg,
+            rgba(18, 10, 30, 0.7),
+            rgba(10, 6, 18, 0.85)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 1rem;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+        cursor: default;
+    }
+
+    .techstack__card-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 1rem 1rem 0 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--level-color, rgba(139, 0, 255, 0.5)),
+            transparent
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .techstack__card:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+        transform: translateY(-6px);
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(139, 0, 255, 0.06);
+    }
+
+    .techstack__card:hover .techstack__card-glow {
+        opacity: 1;
+    }
+
+    /* Icon */
+    .techstack__card-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .techstack__card:hover .techstack__card-icon {
+        transform: scale(1.15);
+    }
+
+    .techstack__icon-img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Inline SVG container — misma dimensión que .techstack__icon-img */
+    .techstack__icon-inline {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .techstack__icon-inline :global(svg) {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Modificador para iconos negros en tema oscuro */
+    .invert-icon {
+        filter: invert(1) brightness(2)
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    /* Name */
+    .techstack__card-name {
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    /* Level */
+    .techstack__card-level {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 400;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    /* ===== LEGEND ===== */
+    .techstack__legend {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .techstack__legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .techstack__legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .techstack__legend-text {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    /* ===== TOGGLE BUTTON ===== */
+    .techstack__toggle {
+        display: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+        .techstack__container {
+            padding: 0 2rem;
+        }
+
+        .techstack__grid {
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .techstack__mesh-orb--1 {
+            width: 300px;
+            height: 300px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .techstack {
+            padding: 5rem 0;
+        }
+
+        .techstack__container {
+            padding: 0 1.25rem;
+            gap: 2.5rem;
+        }
+
+        .techstack__grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+        }
+
+        /* Ocultar cards después de la 9ª en móvil */
+        .techstack__card:nth-child(n + 10) {
+            display: none;
+        }
+
+        .techstack__grid.expanded .techstack__card:nth-child(n + 10) {
+            display: flex;
+            animation: cardReveal 0.5s var(--ease-out-expo) both;
+        }
+
+        /* Stagger animation para cards reveladas */
+        .techstack__grid.expanded .techstack__card:nth-child(10) {
+            animation-delay: 0ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(11) {
+            animation-delay: 40ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(12) {
+            animation-delay: 80ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(13) {
+            animation-delay: 120ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(14) {
+            animation-delay: 160ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(15) {
+            animation-delay: 200ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(16) {
+            animation-delay: 240ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(17) {
+            animation-delay: 280ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(18) {
+            animation-delay: 320ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(19) {
+            animation-delay: 360ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(20) {
+            animation-delay: 400ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(21) {
+            animation-delay: 440ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(22) {
+            animation-delay: 480ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(23) {
+            animation-delay: 520ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(24) {
+            animation-delay: 560ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(25) {
+            animation-delay: 600ms;
+        }
+        .techstack__grid.expanded .techstack__card:nth-child(26) {
+            animation-delay: 640ms;
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .techstack__card {
+            padding: 1.1rem 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .techstack__icon-img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .techstack__icon-inline {
+            width: 32px;
+            height: 32px;
+        }
+
+        .techstack__card-name {
+            font-size: 0.72rem;
+        }
+
+        .techstack__legend {
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .techstack__card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===== TOGGLE BUTTON (solo móvil) ===== */
+        .techstack__toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            align-self: center;
+            padding: 0.75rem 1.75rem;
+            background: linear-gradient(
+                145deg,
+                rgba(139, 0, 255, 0.12),
+                rgba(96, 165, 250, 0.06)
+            );
+            border: 1px solid rgba(139, 0, 255, 0.25);
+            border-radius: 999px;
+            color: var(--color-accent);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s var(--ease-out-expo);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .techstack__toggle::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                circle at center,
+                rgba(139, 0, 255, 0.15),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .techstack__toggle:hover,
+        .techstack__toggle:focus-visible {
+            border-color: rgba(139, 0, 255, 0.5);
+            box-shadow:
+                0 0 20px rgba(139, 0, 255, 0.2),
+                0 4px 16px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .techstack__toggle:hover::before {
+            opacity: 1;
+        }
+
+        .techstack__toggle:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        .techstack__toggle:active {
+            transform: translateY(0);
+        }
+
+        .techstack__toggle-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .techstack__toggle-icon {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.35s var(--ease-out-expo);
+            flex-shrink: 0;
+        }
+
+        .techstack__toggle.active .techstack__toggle-icon {
+            transform: rotate(180deg);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // ── Intersection Observer: scroll animations ──
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target as HTMLElement;
+                        const delay = parseInt(el.dataset.animDelay || "0");
+
+                        import("animejs").then(({ animate, stagger }) => {
+                            animate(el, {
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 1200,
+                                ease: "outExpo",
+                                delay: delay,
+                            });
+
+                            if (el.id === "techstack-grid") {
+                                const cards =
+                                    el.querySelectorAll(".techstack__card");
+                                animate(cards, {
+                                    opacity: [0, 1],
+                                    translateY: [25, 0],
+                                    scale: [0.92, 1],
+                                    delay: stagger(50, {
+                                        start: delay + 200,
+                                    }),
+                                    duration: 800,
+                                    ease: "outExpo",
+                                });
+                            }
+                        });
+
+                        observer.unobserve(el);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: "300px 0px" },
+        );
+
+        // Cache DOM refs (frontend-js-best-practices: cache-property-access)
+        const header = document.getElementById("techstack-header");
+        const grid = document.getElementById("techstack-grid");
+        const legend = document.getElementById("techstack-legend");
+
+        if (header) {
+            header.dataset.animDelay = "0";
+            observer.observe(header);
+        }
+        if (grid) {
+            grid.dataset.animDelay = "200";
+            observer.observe(grid);
+        }
+        if (legend) {
+            legend.dataset.animDelay = "600";
+            observer.observe(legend);
+        }
+
+        // ── Toggle "Ver más" (solo móvil) ──
+        // frontend-js-best-practices: cache-property-access, early-exit, batch-dom-css
+        const toggleBtn = document.getElementById("techstack-toggle");
+        if (!toggleBtn || !grid) return; // early-exit
+
+        const textEl = toggleBtn.querySelector(".techstack__toggle-text");
+        const SHOW_TEXT = "Ver todas las habilidades";
+        const HIDE_TEXT = "Mostrar menos";
+
+        toggleBtn.addEventListener("click", () => {
+            let isExpanded = grid.classList.toggle("expanded");
+
+            // Batch DOM writes to avoid layout thrashing
+            toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+            toggleBtn.classList.toggle("active", isExpanded);
+            if (textEl) textEl.textContent = isExpanded ? HIDE_TEXT : SHOW_TEXT;
+        });
+    });
+</script>
